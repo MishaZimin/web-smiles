@@ -6,7 +6,6 @@ import { gestureAtom } from '@/store/gestureAtom';
 export const GesturePreview = () => {
   const gesture = useAtomValue(gestureAtom);
 
-  // Объект, в котором ключ — имя жеста, а значение — путь к картинке
   const gestureToImage: Record<string, string> = {
     // Open_Palm: '/gestures/open-palm.png',
     // Closed_Fist: '/gestures/fist.png',
@@ -15,17 +14,15 @@ export const GesturePreview = () => {
     Thumb_Down: '/gestures/thumb-down.png',
     None: '/gestures/none.png',
     Pointing_Up: '/gestures/pointing-up.png',
-
-    // добавляй сюда новые жесты
   };
-  const imageSrc = gestureToImage[gesture];
+  const imageSrc = gestureToImage[gesture ?? 'None'];
 
   if (imageSrc) {
     return (
       <div className="w-48 h-48 bg-none flex items-center justify-center rounded overflow-hidden mx-auto">
         <img
           src={imageSrc}
-          alt={gesture}
+          alt={gesture ?? 'None'}
           className="w-full h-full object-contain "
         />
       </div>

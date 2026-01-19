@@ -28,9 +28,8 @@ export const GestureRecognition = ({
 
     const initialize = async () => {
       try {
-        const { FilesetResolver, GestureRecognizer } = await import(
-          '@mediapipe/tasks-vision'
-        );
+        const { FilesetResolver, GestureRecognizer } =
+          await import('@mediapipe/tasks-vision');
 
         const vision = await FilesetResolver.forVisionTasks(
           'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/wasm'
@@ -92,13 +91,10 @@ export const GestureRecognition = ({
           );
 
           ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-          // зеркалим координаты для совпадения с зеркальным видео
           ctx.setTransform(-1, 0, 0, 1, canvas.width, 0);
 
           if (results.landmarks) {
             results.landmarks.forEach((landmarks: any[]) => {
-              // рисуем точки (каждую 4-ю для производительности)
               landmarks.forEach((landmark, i) => {
                 if (i % 4 === 0) {
                   ctx.beginPath();
@@ -114,7 +110,6 @@ export const GestureRecognition = ({
                 }
               });
 
-              // минимальные соединения
               const drawConnection = (start: number, end: number) => {
                 const p1 = landmarks[start];
                 const p2 = landmarks[end];
@@ -126,29 +121,26 @@ export const GestureRecognition = ({
                 ctx.stroke();
               };
 
-              drawConnection(0, 1); // большой палец
-              drawConnection(5, 9); // ладонь
+              drawConnection(0, 1);
+              drawConnection(5, 9);
               drawConnection(9, 13);
               drawConnection(13, 17);
             });
           }
 
-          // возвращаем нормальные координаты для текста
           ctx.setTransform(1, 0, 0, 1, 0, 0);
 
           let detectedGesture: string | null = null;
           if (results.gestures && results.gestures.length > 0) {
             detectedGesture = results.gestures[0][0].categoryName;
 
-            // рисуем текст жеста
             ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
             ctx.fillRect(10, 10, 200, 30);
             ctx.font = '14px Arial';
             ctx.fillStyle = 'white';
-            ctx.fillText(detectedGesture, 20, 30);
+            ctx.fillText(detectedGesture ?? '', 20, 30);
           }
 
-          // обновляем atom только если жест изменился
           if (lastGestureRef.current !== detectedGesture) {
             lastGestureRef.current = detectedGesture;
             setGesture(detectedGesture);
